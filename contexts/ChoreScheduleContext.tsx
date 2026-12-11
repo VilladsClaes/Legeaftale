@@ -10,6 +10,7 @@ import {
   ChoreScheduleItem,
   choreScheduleService,
 } from '@/services/choreScheduleService';
+import { techtreeService } from '@/services/techtreeService';
 
 interface ChoreScheduleContextType {
   items: ChoreScheduleItem[];
@@ -34,6 +35,8 @@ export function ChoreScheduleProvider({ children }: { children: ReactNode }) {
     const data = await choreScheduleService.all();
     setItems(data);
     setLoading(false);
+    // Catch up on anything that could not reach Techtree last time (offline, signed out).
+    techtreeService.sync(data);
   }, []);
 
   useEffect(() => {
@@ -56,6 +59,7 @@ export function ChoreScheduleProvider({ children }: { children: ReactNode }) {
   const toggle = useCallback(async (id: string) => {
     const updated = await choreScheduleService.toggle(id);
     setItems(updated);
+    if (updated.find((i) => i.id === id)?.completed) techtreeService.sync(updated);
   }, []);
 
   const remove = useCallback(async (id: string) => {

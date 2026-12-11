@@ -45,6 +45,10 @@ export default function RootLayout() {
                     options={{ title: 'Ny opgave', presentation: 'modal' }}
                   />
                   <Stack.Screen
+                    name="techtree"
+                    options={{ title: 'Techtree', presentation: 'modal' }}
+                  />
+                  <Stack.Screen
                     name="activity/[id]"
                     options={{ title: 'Leg-aftale' }}
                   />

@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import React, { useMemo, useState } from 'react';
-import { FlatList, StyleSheet, Text, View } from 'react-native';
+import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ActivityItem } from '@/components/feature/ActivityItem';
 import { ChoreItem } from '@/components/feature/ChoreItem';
@@ -135,6 +135,13 @@ export default function HomeScreen() {
             <Text style={styles.hiText}>Hej makker! 👋</Text>
             <Text style={styles.heroTitle}>Hvad skal vi lege?</Text>
           </View>
+          <Pressable
+            onPress={() => router.push('/techtree')}
+            accessibilityLabel="Techtree"
+            style={styles.treeButton}
+          >
+            <Text style={{ fontSize: 24 }}>🌳</Text>
+          </Pressable>
           <View style={styles.scoreBadge}>
             <Text style={styles.scoreNum}>
               {completed}/{total}
@@ -239,6 +246,16 @@ const styles = StyleSheet.create({
     ...typography.display,
     color: colors.textStrong,
     marginTop: 2,
+  },
+  treeButton: {
+    width: 48,
+    height: 48,
+    borderRadius: radius.lg,
+    backgroundColor: colors.surface,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: spacing.sm,
+    ...shadows.sm,
   },
   scoreBadge: {
     backgroundColor: colors.accent,

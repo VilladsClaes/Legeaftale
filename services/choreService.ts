@@ -30,8 +30,8 @@ export interface ChoreCategory {
 export const CHORE_CATEGORIES: ChoreCategory[] = catalog.categories;
 
 // Catalog chores ship with the app and are never stored, so a new app version brings its new chores along.
-const CATALOG: Chore[] = catalog.chores.map((c) => ({ ...c, createdAt: 0 }));
-const CATALOG_IDS = new Set(CATALOG.map((c) => c.id));
+export const CATALOG_CHORES: Chore[] = catalog.chores.map((c) => ({ ...c, createdAt: 0 }));
+const CATALOG_IDS = new Set(CATALOG_CHORES.map((c) => c.id));
 
 // Holds only the family's own chores. Before the catalog existed it also held five seed chores;
 // those now live in the catalog under the same ids and are skipped here.
@@ -44,7 +44,7 @@ async function ownChores(): Promise<Chore[]> {
 
 export const choreService = {
   async list(): Promise<Chore[]> {
-    return [...(await ownChores()), ...CATALOG];
+    return [...(await ownChores()), ...CATALOG_CHORES];
   },
   async save(chore: Chore): Promise<void> {
     if (CATALOG_IDS.has(chore.id)) return;
