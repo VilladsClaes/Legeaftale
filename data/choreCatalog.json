@@ -1,0 +1,619 @@
+{
+  "version": 1,
+  "source": "Techtree content/hjem (livsfærdigheder derhjemme)",
+  "categories": [
+    {
+      "id": "efter-skole",
+      "name": "Når du kommer hjem",
+      "emoji": "🏠"
+    },
+    {
+      "id": "skole",
+      "name": "Skole og lektier",
+      "emoji": "📚"
+    },
+    {
+      "id": "toej",
+      "name": "Tøj og vasketøj",
+      "emoji": "👕"
+    },
+    {
+      "id": "koekken",
+      "name": "Køkken og måltider",
+      "emoji": "🍽️"
+    },
+    {
+      "id": "oprydning",
+      "name": "Oprydning og hjemmet",
+      "emoji": "🧹"
+    },
+    {
+      "id": "krop",
+      "name": "Krop og hygiejne",
+      "emoji": "🧼"
+    },
+    {
+      "id": "familie",
+      "name": "Familie og fællesskab",
+      "emoji": "🤝"
+    },
+    {
+      "id": "dyr",
+      "name": "Dyr og planter",
+      "emoji": "🐾"
+    }
+  ],
+  "chores": [
+    {
+      "id": "tjans-taske-plads",
+      "category": "efter-skole",
+      "emoji": "🎒",
+      "title": "Læg tasken på plads",
+      "description": "Stil skoletasken på sin faste plads, så den er nem at finde i morgen.",
+      "color": "#FFB84D",
+      "ages": "5-12",
+      "techtree": {
+        "goal": "hjem-hus-rydde-legetoej",
+        "goalTitle": "Rydde op efter sig"
+      }
+    },
+    {
+      "id": "tjans-jakke-knagen",
+      "category": "efter-skole",
+      "emoji": "🧥",
+      "title": "Hæng jakken på knagen",
+      "description": "Hæng jakken op, når du kommer ind.",
+      "color": "#FFB84D",
+      "ages": "3-10",
+      "techtree": {
+        "goal": "hjem-hus-rydde-legetoej",
+        "goalTitle": "Rydde op efter sig",
+        "subgoal": "Hænger jakken på knagen"
+      }
+    },
+    {
+      "id": "tjans-sko-plads",
+      "category": "efter-skole",
+      "emoji": "👟",
+      "title": "Sæt skoene på plads",
+      "description": "Stil skoene pænt på deres plads i entréen.",
+      "color": "#FFB84D",
+      "ages": "3-10",
+      "techtree": {
+        "goal": "hjem-hus-rydde-legetoej",
+        "goalTitle": "Rydde op efter sig",
+        "subgoal": "Sætter skoene på plads"
+      }
+    },
+    {
+      "id": "tjans-madpakke-opvask",
+      "category": "efter-skole",
+      "emoji": "🥪",
+      "title": "Vask din madpakke op",
+      "description": "Tøm madkassen, skyl den og vask den op.",
+      "color": "#FFB84D",
+      "ages": "6-12",
+      "techtree": {
+        "goal": "hjem-hus-opvask",
+        "goalTitle": "Opvask og opvaskemaskine",
+        "subgoal": "Vasker op i hånden"
+      }
+    },
+    {
+      "id": "tjans-drikkedunk",
+      "category": "efter-skole",
+      "emoji": "🚰",
+      "title": "Skyl drikkedunken",
+      "description": "Tøm og skyl drikkedunken, så den er klar til i morgen.",
+      "color": "#FFB84D",
+      "ages": "6-12",
+      "techtree": {
+        "goal": "hjem-hus-opvask",
+        "goalTitle": "Opvask og opvaskemaskine",
+        "subgoal": "Vasker op i hånden"
+      }
+    },
+    {
+      "id": "tjans-fortael-dagen",
+      "category": "skole",
+      "emoji": "💬",
+      "title": "Fortæl om din dag",
+      "description": "Fortæl en voksen om noget, du har lært i skolen i dag.",
+      "color": "#6DC5FF",
+      "ages": "5-14",
+      "techtree": {
+        "goal": "hjem-skole-dagen",
+        "goalTitle": "Snakke om skoledagen",
+        "subgoal": "Fortæller om noget, det har lært"
+      }
+    },
+    {
+      "id": "tjans-svaert-i-dag",
+      "category": "skole",
+      "emoji": "🤔",
+      "title": "Fortæl om noget, der var svært",
+      "description": "Fortæl om noget fra skolen, der var svært i dag.",
+      "color": "#6DC5FF",
+      "ages": "6-14",
+      "techtree": {
+        "goal": "hjem-skole-dagen",
+        "goalTitle": "Snakke om skoledagen",
+        "subgoal": "Fortæller om noget, der var svært"
+      }
+    },
+    {
+      "id": "tjans-lektier",
+      "category": "skole",
+      "emoji": "✏️",
+      "title": "Lav dine lektier",
+      "description": "Gå selv i gang med lektierne på dit faste lektiested.",
+      "color": "#6DC5FF",
+      "ages": "7-14",
+      "techtree": {
+        "goal": "hjem-selv-lektier",
+        "goalTitle": "Lave lektier selv",
+        "subgoal": "Starter selv"
+      }
+    },
+    {
+      "id": "tjans-oeve-10",
+      "category": "skole",
+      "emoji": "⏱️",
+      "title": "Øv dig i 10 minutter",
+      "description": "Øv noget fra skolen i 10 minutter, fx læsning eller tabeller.",
+      "color": "#6DC5FF",
+      "ages": "7-14",
+      "techtree": {
+        "goal": "hjem-skole-oeve",
+        "goalTitle": "Øve smart derhjemme",
+        "subgoal": "Øver 10 minutter flere dage om ugen"
+      }
+    },
+    {
+      "id": "tjans-skemaet",
+      "category": "skole",
+      "emoji": "🗓️",
+      "title": "Kig på skemaet for i morgen",
+      "description": "Se, hvilke fag du har i morgen, og hvad du skal have med.",
+      "color": "#6DC5FF",
+      "ages": "6-12",
+      "techtree": {
+        "goal": "hjem-selv-taske",
+        "goalTitle": "Pakke sin taske",
+        "subgoal": "Kigger på skemaet"
+      }
+    },
+    {
+      "id": "tjans-pak-taske",
+      "category": "skole",
+      "emoji": "🎒",
+      "title": "Pak tasken til i morgen",
+      "description": "Pak taske og idrætstøj aftenen før.",
+      "color": "#6DC5FF",
+      "ages": "6-12",
+      "techtree": {
+        "goal": "hjem-selv-taske",
+        "goalTitle": "Pakke sin taske",
+        "subgoal": "Pakker taske og idrætstøj aftenen før"
+      }
+    },
+    {
+      "id": "tjans-toej-vask",
+      "category": "toej",
+      "emoji": "🧺",
+      "title": "Læg beskidt tøj til vask",
+      "description": "Læg dit beskidte tøj i vasketøjskurven.",
+      "color": "#9B6DFF",
+      "ages": "4-12",
+      "techtree": {
+        "goal": "hjem-hus-vasketoej",
+        "goalTitle": "Vasketøj",
+        "subgoal": "Lægger beskidt tøj i kurven"
+      }
+    },
+    {
+      "id": "tjans-toej-sammen",
+      "category": "toej",
+      "emoji": "👕",
+      "title": "Læg rent tøj sammen",
+      "description": "Læg dit rene tøj sammen og læg det på plads.",
+      "color": "#9B6DFF",
+      "ages": "6-14",
+      "techtree": {
+        "goal": "hjem-hus-vasketoej",
+        "goalTitle": "Vasketøj",
+        "subgoal": "Lægger rent tøj sammen og på plads"
+      }
+    },
+    {
+      "id": "tjans-toej-sortere",
+      "category": "toej",
+      "emoji": "⚪",
+      "title": "Sortér lyst og mørkt tøj",
+      "description": "Hjælp med at sortere vasketøjet i lyst og mørkt.",
+      "color": "#9B6DFF",
+      "ages": "7-14",
+      "techtree": {
+        "goal": "hjem-hus-vasketoej",
+        "goalTitle": "Vasketøj",
+        "subgoal": "Sorterer lyst og mørkt"
+      }
+    },
+    {
+      "id": "tjans-haandklaede",
+      "category": "toej",
+      "emoji": "🧻",
+      "title": "Hæng håndklædet op",
+      "description": "Hæng håndklædet op efter badet, så det kan tørre.",
+      "color": "#9B6DFF",
+      "ages": "5-10",
+      "techtree": {
+        "goal": "hjem-krop-bad",
+        "goalTitle": "Gå i bad selv",
+        "subgoal": "Hænger håndklædet op"
+      }
+    },
+    {
+      "id": "tjans-daek-bord",
+      "category": "koekken",
+      "emoji": "🍽️",
+      "title": "Dæk bord",
+      "description": "Sæt tallerkener og bestik frem til alle, der skal spise.",
+      "color": "#6BCB77",
+      "ages": "3-10",
+      "techtree": {
+        "goal": "hjem-hus-daekke-bord",
+        "goalTitle": "Dække bord",
+        "subgoal": "Sætter tallerkener og bestik frem"
+      }
+    },
+    {
+      "id": "tjans-tag-af-bordet",
+      "category": "koekken",
+      "emoji": "🧽",
+      "title": "Tag af bordet",
+      "description": "Hjælp med at tage af bordet efter maden.",
+      "color": "#6BCB77",
+      "ages": "3-10",
+      "techtree": {
+        "goal": "hjem-hus-daekke-bord",
+        "goalTitle": "Dække bord",
+        "subgoal": "Tager af bordet efter maden"
+      }
+    },
+    {
+      "id": "tjans-tallerken-maskine",
+      "category": "koekken",
+      "emoji": "🍴",
+      "title": "Sæt din tallerken i opvaskeren",
+      "description": "Sæt din egen tallerken og dit glas i opvaskemaskinen.",
+      "color": "#6BCB77",
+      "ages": "4-12",
+      "techtree": {
+        "goal": "hjem-hus-opvask",
+        "goalTitle": "Opvask og opvaskemaskine",
+        "subgoal": "Sætter sin tallerken i maskinen"
+      }
+    },
+    {
+      "id": "tjans-toem-maskine",
+      "category": "koekken",
+      "emoji": "🫧",
+      "title": "Tøm opvaskemaskinen",
+      "description": "Tøm opvaskemaskinen og sæt tingene på plads.",
+      "color": "#6BCB77",
+      "ages": "6-14",
+      "techtree": {
+        "goal": "hjem-hus-opvask",
+        "goalTitle": "Opvask og opvaskemaskine",
+        "subgoal": "Tømmer opvaskemaskinen og sætter på plads"
+      }
+    },
+    {
+      "id": "tjans-smoer-madpakke",
+      "category": "koekken",
+      "emoji": "🍞",
+      "title": "Smør din madpakke",
+      "description": "Smør din egen madpakke til i morgen.",
+      "color": "#6BCB77",
+      "ages": "7-12",
+      "techtree": {
+        "goal": "hjem-mad-madpakke",
+        "goalTitle": "Smøre sin madpakke",
+        "subgoal": "Smører rugbrød"
+      }
+    },
+    {
+      "id": "tjans-madpakke-aftenen-foer",
+      "category": "koekken",
+      "emoji": "🥕",
+      "title": "Pak madpakken aftenen før",
+      "description": "Pak madpakken med grønt og frugt aftenen før.",
+      "color": "#6BCB77",
+      "ages": "7-12",
+      "techtree": {
+        "goal": "hjem-mad-madpakke",
+        "goalTitle": "Smøre sin madpakke",
+        "subgoal": "Pakker madpakken aftenen før"
+      }
+    },
+    {
+      "id": "tjans-vaske-groent",
+      "category": "koekken",
+      "emoji": "🥦",
+      "title": "Vask grøntsagerne",
+      "description": "Hjælp i køkkenet med at vaske grøntsager til aftensmaden.",
+      "color": "#6BCB77",
+      "ages": "3-8",
+      "techtree": {
+        "goal": "hjem-mad-hjaelpe-koekken",
+        "goalTitle": "Hjælpe i køkkenet",
+        "subgoal": "Vasker grøntsager"
+      }
+    },
+    {
+      "id": "chore-vand",
+      "category": "koekken",
+      "emoji": "💧",
+      "title": "Drik et glas vand",
+      "description": "Hent et stort glas vand og drik det hele.",
+      "color": "#6BCB77",
+      "ages": "3-12",
+      "techtree": {
+        "goal": "hjem-mad-sund",
+        "goalTitle": "Sammensætte et sundt måltid",
+        "subgoal": "Vælger vand som tørstedrik"
+      }
+    },
+    {
+      "id": "chore-snack",
+      "category": "koekken",
+      "emoji": "🍎",
+      "title": "Tag en sund snack",
+      "description": "Find en frugt eller lav en lille mad, så du har energi til næste leg.",
+      "color": "#6BCB77",
+      "ages": "3-12",
+      "techtree": {
+        "goal": "hjem-mad-sund",
+        "goalTitle": "Sammensætte et sundt måltid"
+      }
+    },
+    {
+      "id": "chore-ryd-op",
+      "category": "oprydning",
+      "emoji": "🧸",
+      "title": "Ryd op fra sidste leg",
+      "description": "Læg legetøjet tilbage på plads, så gulvet er frit igen.",
+      "color": "#4ECDC4",
+      "ages": "2-10",
+      "techtree": {
+        "goal": "hjem-hus-rydde-legetoej",
+        "goalTitle": "Rydde op efter sig",
+        "subgoal": "Lægger legetøjet i kassen"
+      }
+    },
+    {
+      "id": "chore-puder",
+      "category": "oprydning",
+      "emoji": "🛋️",
+      "title": "Læg puder tilbage",
+      "description": "Sæt puder, tæpper og møbler tilbage, som de var før.",
+      "color": "#4ECDC4",
+      "ages": "3-10",
+      "techtree": {
+        "goal": "hjem-hus-rydde-legetoej",
+        "goalTitle": "Rydde op efter sig"
+      }
+    },
+    {
+      "id": "tjans-red-seng",
+      "category": "oprydning",
+      "emoji": "🛏️",
+      "title": "Red din seng",
+      "description": "Red din seng, så værelset ser pænt ud.",
+      "color": "#4ECDC4",
+      "ages": "6-14",
+      "techtree": {
+        "goal": "hjem-hus-vaerelse",
+        "goalTitle": "Holde sit værelse",
+        "subgoal": "Reder seng"
+      }
+    },
+    {
+      "id": "tjans-vaerelse",
+      "category": "oprydning",
+      "emoji": "🧹",
+      "title": "Ryd op på dit værelse",
+      "description": "Den ugentlige oprydning på værelset.",
+      "color": "#4ECDC4",
+      "ages": "6-14",
+      "techtree": {
+        "goal": "hjem-hus-vaerelse",
+        "goalTitle": "Holde sit værelse",
+        "subgoal": "Rydder op en gang om ugen"
+      }
+    },
+    {
+      "id": "tjans-affald",
+      "category": "oprydning",
+      "emoji": "🗑️",
+      "title": "Tag affaldet med ud",
+      "description": "Bær skraldeposen ud til containeren.",
+      "color": "#4ECDC4",
+      "ages": "5-12",
+      "techtree": {
+        "goal": "hjem-hus-sortere",
+        "goalTitle": "Sortere affald",
+        "subgoal": "Tager affaldet med ud"
+      }
+    },
+    {
+      "id": "tjans-sortere",
+      "category": "oprydning",
+      "emoji": "♻️",
+      "title": "Sortér plast og pap",
+      "description": "Læg plast og pap i de rigtige spande.",
+      "color": "#4ECDC4",
+      "ages": "4-10",
+      "techtree": {
+        "goal": "hjem-hus-sortere",
+        "goalTitle": "Sortere affald",
+        "subgoal": "Sorterer plast og pap"
+      }
+    },
+    {
+      "id": "tjans-stoevsug",
+      "category": "oprydning",
+      "emoji": "🧽",
+      "title": "Støvsug et rum",
+      "description": "Støvsug et rum, fx dit værelse eller stuen.",
+      "color": "#4ECDC4",
+      "ages": "8-16",
+      "techtree": {
+        "goal": "hjem-hus-rengoering",
+        "goalTitle": "Gøre rent",
+        "subgoal": "Støvsuger et rum"
+      }
+    },
+    {
+      "id": "tjans-sluk-lys",
+      "category": "oprydning",
+      "emoji": "💡",
+      "title": "Sluk lyset efter dig",
+      "description": "Sluk lyset, når du går ud af et rum.",
+      "color": "#4ECDC4",
+      "ages": "5-12",
+      "techtree": {
+        "goal": "hjem-hus-energi",
+        "goalTitle": "Spare på strøm og vand",
+        "subgoal": "Slukker lyset efter sig"
+      }
+    },
+    {
+      "id": "chore-vask",
+      "category": "krop",
+      "emoji": "🧼",
+      "title": "Vask hænder med sæbe",
+      "description": "Vask hænderne med sæbe på både forside og bagside.",
+      "color": "#FF6B9D",
+      "ages": "2-8",
+      "techtree": {
+        "goal": "hjem-krop-haandvask",
+        "goalTitle": "Vaske hænder",
+        "subgoal": "Sæbe på både forside og bagside"
+      }
+    },
+    {
+      "id": "tjans-taender",
+      "category": "krop",
+      "emoji": "🪥",
+      "title": "Børst tænder",
+      "description": "Børst alle tænder i to minutter.",
+      "color": "#FF6B9D",
+      "ages": "2-10",
+      "techtree": {
+        "goal": "hjem-krop-taender",
+        "goalTitle": "Børste tænder",
+        "subgoal": "Børster to gange om dagen"
+      }
+    },
+    {
+      "id": "tjans-bad",
+      "category": "krop",
+      "emoji": "🚿",
+      "title": "Gå i bad",
+      "description": "Vask hele kroppen og skyl sæben af.",
+      "color": "#FF6B9D",
+      "ages": "5-10",
+      "techtree": {
+        "goal": "hjem-krop-bad",
+        "goalTitle": "Gå i bad selv",
+        "subgoal": "Vasker hele kroppen"
+      }
+    },
+    {
+      "id": "tjans-hjaelp-soeskende",
+      "category": "familie",
+      "emoji": "🤝",
+      "title": "Hjælp en søskende",
+      "description": "Hjælp en lillebror, storesøster eller en anden i familien med noget.",
+      "color": "#FF7A59",
+      "ages": "4-14",
+      "techtree": {
+        "goal": "hjem-rel-familie",
+        "goalTitle": "Være en del af familien",
+        "subgoal": "Hjælper en søskende"
+      }
+    },
+    {
+      "id": "tjans-tak-for-mad",
+      "category": "familie",
+      "emoji": "🙏",
+      "title": "Sig tak for mad",
+      "description": "Sig tak for mad til den, der har lavet maden.",
+      "color": "#FF7A59",
+      "ages": "2-8",
+      "techtree": {
+        "goal": "hjem-rel-tak",
+        "goalTitle": "Sige tak og hilse",
+        "subgoal": "Siger tak for mad"
+      }
+    },
+    {
+      "id": "tjans-god-ting",
+      "category": "familie",
+      "emoji": "⭐",
+      "title": "Fortæl én god ting fra dagen",
+      "description": "Fortæl om noget godt, der skete i dag.",
+      "color": "#FF7A59",
+      "ages": "4-14",
+      "techtree": {
+        "goal": "hjem-faell-taknemmelighed",
+        "goalTitle": "Taknemmelighed",
+        "subgoal": "Nævner én god ting fra dagen"
+      }
+    },
+    {
+      "id": "tjans-fast-opgave",
+      "category": "familie",
+      "emoji": "📌",
+      "title": "Lav din faste ugeopgave",
+      "description": "Den opgave, familien regner med, du klarer hver uge.",
+      "color": "#FF7A59",
+      "ages": "6-16",
+      "techtree": {
+        "goal": "hjem-hus-fast-opgave",
+        "goalTitle": "Have en fast opgave i familien",
+        "subgoal": "Har en fast opgave hver uge"
+      }
+    },
+    {
+      "id": "tjans-fodre-dyr",
+      "category": "dyr",
+      "emoji": "🐾",
+      "title": "Giv dyret mad og vand",
+      "description": "Giv kæledyret mad og frisk vand.",
+      "color": "#FFD93D",
+      "ages": "4-14",
+      "techtree": {
+        "goal": "hjem-hus-kaeledyr",
+        "goalTitle": "Passe et kæledyr eller en plante",
+        "subgoal": "Giver mad og vand på faste tider"
+      }
+    },
+    {
+      "id": "tjans-vand-plante",
+      "category": "dyr",
+      "emoji": "🪴",
+      "title": "Vand en plante",
+      "description": "Vand en plante, du passer på.",
+      "color": "#FFD93D",
+      "ages": "4-14",
+      "techtree": {
+        "goal": "hjem-hus-kaeledyr",
+        "goalTitle": "Passe et kæledyr eller en plante",
+        "subgoal": "Giver mad og vand på faste tider"
+      }
+    }
+  ]
+}

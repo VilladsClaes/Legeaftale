@@ -11,7 +11,8 @@
     "prebuild:android": "expo prebuild --platform android --clean",
     "build:apk": "expo prebuild --platform android --clean && cd android && ./gradlew assembleRelease",
     "build:aab": "expo prebuild --platform android --clean && cd android && ./gradlew bundleRelease",
-    "ios": "expo run:ios"
+    "ios": "expo run:ios",
+    "check:techtree": "node scripts/check-techtree.mjs"
   },
   "dependencies": {
     "@expo/metro-runtime": "57.0.16",
@@ -39,7 +40,8 @@
     "@types/react": "~19.2.18",
     "eslint": "^9.25.0",
     "eslint-config-expo": "~57.0.2",
-    "typescript": "~6.0.3"
+    "typescript": "~6.0.3",
+    "yaml": "^2.9.1"
   },
   "private": true
 }

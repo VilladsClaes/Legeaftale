@@ -1,4 +1,12 @@
+import catalog from '@/data/choreCatalog.json';
 import { storage } from './storage';
+
+/** The Techtree life-skill goal (content/hjem) a chore practises, and the sub-goal it ticks off when there is one. */
+export interface TechtreeLink {
+  goal: string;
+  goalTitle: string;
+  subgoal?: string;
+}
 
 export interface Chore {
   id: string;
@@ -7,74 +15,50 @@ export interface Chore {
   color: string;
   description: string;
   createdAt: number;
+  /** Catalog chores have a category; chores the family creates themselves do not. */
+  category?: string;
+  ages?: string;
+  techtree?: TechtreeLink;
 }
 
+export interface ChoreCategory {
+  id: string;
+  name: string;
+  emoji: string;
+}
+
+export const CHORE_CATEGORIES: ChoreCategory[] = catalog.categories;
+
+// Catalog chores ship with the app and are never stored, so a new app version brings its new chores along.
+const CATALOG: Chore[] = catalog.chores.map((c) => ({ ...c, createdAt: 0 }));
+const CATALOG_IDS = new Set(CATALOG.map((c) => c.id));
+
+// Holds only the family's own chores. Before the catalog existed it also held five seed chores;
+// those now live in the catalog under the same ids and are skipped here.
 const KEY = 'legeaftale.chores.v1';
 
-const SEED: Chore[] = [
-  {
-    id: 'chore-ryd-op',
-    title: 'Ryd op fra sidste leg',
-    emoji: '🧹',
-    color: '#4ECDC4',
-    description: 'Læg legetøjet tilbage på plads, så gulvet er frit igen.',
-    createdAt: Date.now() - 1000 * 60 * 60 * 24 * 5,
-  },
-  {
-    id: 'chore-snack',
-    title: 'Tag en sund snack',
-    emoji: '🍎',
-    color: '#6BCB77',
-    description: 'Find en frugt eller lav en lille mad, så du har energi til næste leg.',
-    createdAt: Date.now() - 1000 * 60 * 60 * 24 * 4,
-  },
-  {
-    id: 'chore-vand',
-    title: 'Drik et glas vand',
-    emoji: '💧',
-    color: '#6DC5FF',
-    description: 'Hent et stort glas vand og drik det hele.',
-    createdAt: Date.now() - 1000 * 60 * 60 * 24 * 3,
-  },
-  {
-    id: 'chore-vask',
-    title: 'Vask hænder med sæbe',
-    emoji: '🧼',
-    color: '#9B6DFF',
-    description: 'Grundig håndvask i mindst 20 sekunder inden næste aktivitet.',
-    createdAt: Date.now() - 1000 * 60 * 60 * 24 * 2,
-  },
-  {
-    id: 'chore-puder',
-    title: 'Læg puder tilbage',
-    emoji: '🛋️',
-    color: '#FFD93D',
-    description: 'Sæt puder, tæpper og møbler tilbage, som de var før.',
-    createdAt: Date.now() - 1000 * 60 * 60 * 24,
-  },
-];
+async function ownChores(): Promise<Chore[]> {
+  const all = await storage.get<Chore[]>(KEY, []);
+  return all.filter((c) => !CATALOG_IDS.has(c.id));
+}
 
 export const choreService = {
   async list(): Promise<Chore[]> {
-    const all = await storage.get<Chore[]>(KEY, []);
-    if (all.length === 0) {
-      await storage.set(KEY, SEED);
-      return SEED;
-    }
-    return all;
+    return [...(await ownChores()), ...CATALOG];
   },
   async save(chore: Chore): Promise<void> {
-    const all = await storage.get<Chore[]>(KEY, []);
-    const idx = all.findIndex((c) => c.id === chore.id);
-    if (idx >= 0) all[idx] = chore;
-    else all.unshift(chore);
-    await storage.set(KEY, all);
+    if (CATALOG_IDS.has(chore.id)) return;
+    const own = await ownChores();
+    const idx = own.findIndex((c) => c.id === chore.id);
+    if (idx >= 0) own[idx] = chore;
+    else own.unshift(chore);
+    await storage.set(KEY, own);
   },
   async remove(id: string): Promise<void> {
-    const all = await storage.get<Chore[]>(KEY, []);
+    const own = await ownChores();
     await storage.set(
       KEY,
-      all.filter((c) => c.id !== id),
+      own.filter((c) => c.id !== id),
     );
   },
   create(input: Omit<Chore, 'id' | 'createdAt'>): Chore {

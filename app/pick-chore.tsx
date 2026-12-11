@@ -1,12 +1,13 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import React from 'react';
-import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, SectionList, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { PrimaryButton } from '@/components/ui/PrimaryButton';
 import { colors, radius, shadows, spacing, typography } from '@/constants/theme';
 import { useChores } from '@/hooks/useChores';
 import { useChoreSchedule } from '@/hooks/useChoreSchedule';
+import { CHORE_CATEGORIES, type Chore } from '@/services/choreService';
 import { dayLabel, fromDayKey, toDayKey } from '@/services/dateUtils';
 import { useAlert } from '@/template/ui';
 
@@ -23,6 +24,16 @@ export default function PickChoreScreen() {
   const dayItems = forDay(dayKey);
   const alreadyIds = new Set(dayItems.map((s) => s.choreId));
 
+  const own = chores.filter((c) => !c.category);
+  const sections = [
+    ...(own.length ? [{ key: 'egne', title: '⭐ Egne opgaver', data: own }] : []),
+    ...CHORE_CATEGORIES.map((cat) => ({
+      key: cat.id,
+      title: `${cat.emoji} ${cat.name}`,
+      data: chores.filter((c: Chore) => c.category === cat.id),
+    })).filter((s) => s.data.length > 0),
+  ];
+
   const onPick = async (id: string, title: string) => {
     if (alreadyIds.has(id)) {
       showAlert('Allerede valgt', `"${title}" er allerede på denne dag.`);
@@ -34,8 +45,12 @@ export default function PickChoreScreen() {
 
   return (
     <View style={styles.root}>
-      <FlatList
-        data={chores}
+      <SectionList
+        sections={sections}
+        stickySectionHeadersEnabled={false}
+        renderSectionHeader={({ section }) => (
+          <Text style={styles.section}>{section.title}</Text>
+        )}
         keyExtractor={(it) => it.id}
         contentContainerStyle={{
           padding: spacing.lg,
@@ -82,6 +97,11 @@ export default function PickChoreScreen() {
                 {item.description ? (
                   <Text style={styles.desc} numberOfLines={2}>
                     {item.description}
+                  </Text>
+                ) : null}
+                {item.techtree ? (
+                  <Text style={styles.goal} numberOfLines={1}>
+                    🌳 {item.techtree.goalTitle}
                   </Text>
                 ) : null}
               </View>
@@ -144,6 +164,17 @@ const styles = StyleSheet.create({
     ...typography.bodySmall,
     color: colors.textSubtle,
     marginTop: 2,
+  },
+  section: {
+    ...typography.heading,
+    color: colors.textStrong,
+    marginTop: spacing.md,
+    marginBottom: spacing.sm,
+  },
+  goal: {
+    ...typography.bodySmall,
+    color: colors.secondary,
+    marginTop: 4,
   },
   empty: {
     alignItems: 'center',
