@@ -57,13 +57,30 @@ const SEED: Activity[] = [
   },
 ];
 
+// Built-in rewards added after the first release. Each is added once, so an app that already has
+// activities gets it too, and a family that deletes it does not get it back.
+const ADDED: Activity[] = [
+  {
+    id: 'seed-lommepenge',
+    title: 'Lommepenge',
+    emoji: '💰',
+    color: '#F4B400',
+    description: 'Ugens lommepenge, når opgaverne er klaret. Hold fingeren på den og vælg «Gentag hver lørdag».',
+    createdAt: Date.now(),
+  },
+];
+const ADDED_KEY = 'legeaftale.activities.added.v1';
+
 export const activityService = {
   async list(): Promise<Activity[]> {
-    const all = await storage.get<Activity[]>(KEY, []);
-    if (all.length === 0) {
-      await storage.set(KEY, SEED);
-      return SEED;
-    }
+    const stored = await storage.get<Activity[]>(KEY, []);
+    const done = await storage.get<string[]>(ADDED_KEY, []);
+    const missing = ADDED.filter((a) => !done.includes(a.id));
+    if (stored.length > 0 && missing.length === 0) return stored;
+    const base = stored.length > 0 ? stored : SEED;
+    const all = [...missing.filter((a) => !base.some((x) => x.id === a.id)), ...base];
+    await storage.set(KEY, all);
+    await storage.set(ADDED_KEY, [...done, ...missing.map((a) => a.id)]);
     return all;
   },
   async save(activity: Activity): Promise<void> {

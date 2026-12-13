@@ -28,6 +28,7 @@ export function ChoreItem({ item, chore, onToggle, onLongPress }: Props) {
           style={[styles.title, item.completed && styles.titleDone]}
           numberOfLines={1}
         >
+          {item.ruleId ? '🔁 ' : ''}
           {chore.title}
         </Text>
         {chore.description ? (

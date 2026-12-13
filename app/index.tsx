@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ActivityItem } from '@/components/feature/ActivityItem';
@@ -7,13 +7,14 @@ import { ChoreItem } from '@/components/feature/ChoreItem';
 import { ChoreSlot } from '@/components/feature/ChoreSlot';
 import { DayNavigator } from '@/components/feature/DayNavigator';
 import { EmptyState } from '@/components/feature/EmptyState';
+import { ItemActions, ItemActionsTarget } from '@/components/feature/ItemActions';
 import { PrimaryButton } from '@/components/ui/PrimaryButton';
 import { colors, radius, shadows, spacing, typography } from '@/constants/theme';
 import { useActivities } from '@/hooks/useActivities';
 import { useChoreSchedule } from '@/hooks/useChoreSchedule';
 import { useChores } from '@/hooks/useChores';
 import { useSchedule } from '@/hooks/useSchedule';
-import { addDays, dayLabel, toDayKey } from '@/services/dateUtils';
+import { addDays, dayLabel, fromDayKey, toDayKey } from '@/services/dateUtils';
 import { buildDayPlan, DayEntry, LOCKED_NEEDS_CHORE } from '@/services/dayPlan';
 import { useAlert } from '@/template/ui';
 
@@ -24,7 +25,8 @@ export default function HomeScreen() {
   const insets = useSafeAreaInsets();
   const router = useRouter();
   const { byId } = useActivities();
-  const { items, forDay, toggle, postpone, remove } = useSchedule();
+  const plays = useSchedule();
+  const { items, forDay, toggle } = plays;
   const { byId: choreById } = useChores();
   const chores = useChoreSchedule();
   const { showAlert } = useAlert();
@@ -35,6 +37,45 @@ export default function HomeScreen() {
   const completed = todays.filter((t) => t.completed).length;
   const canAddMore = total < MAX_PER_DAY;
   const plan = buildDayPlan(todays, chores.forDay(dayKey));
+  const [actionFor, setActionFor] = useState<
+    (ItemActionsTarget & { kind: 'play' | 'chore'; id: string; ruleId?: string }) | null
+  >(null);
+
+  // Put weekly plays and chores on the days the day strip shows (and the selected one).
+  const fillPlays = plays.fillWeekly;
+  const fillChores = chores.fillWeekly;
+  const playsLoading = plays.loading;
+  const choresLoading = chores.loading;
+  useEffect(() => {
+    if (playsLoading || choresLoading) return;
+    const today = new Date();
+    const keys = Array.from({ length: 14 }, (_, i) => toDayKey(addDays(today, i - 3)));
+    if (!keys.includes(dayKey)) keys.push(dayKey);
+    fillPlays(keys);
+    fillChores(keys);
+    // The rules only change through the menu, which fills right away; re-run on a new day or after loading.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [dayKey, playsLoading, choresLoading, plays.rules.length, chores.rules.length]);
+
+  const store = (kind: 'play' | 'chore') => (kind === 'play' ? plays : chores);
+
+  const openActions = (
+    kind: 'play' | 'chore',
+    item: { id: string; ruleId?: string },
+    title: string,
+    emoji: string,
+  ) => setActionFor({ kind, id: item.id, ruleId: item.ruleId, title, emoji, day: selected, weekly: !!item.ruleId });
+
+  const onCopyTo = async (targetKey: string) => {
+    if (!actionFor) return;
+    if (actionFor.kind === 'play' && forDay(targetKey).length >= MAX_PER_DAY) {
+      showAlert('Dagen er fuld', `Der kan højst være ${MAX_PER_DAY} lege på en dag.`);
+      return;
+    }
+    await store(actionFor.kind).copyTo(actionFor.id, targetKey);
+    showAlert('Kopieret', `"${actionFor.title}" er kopieret til ${dayLabel(fromDayKey(targetKey)).toLowerCase()}.`);
+  };
+
   const addChore = () =>
     router.push({ pathname: '/pick-chore', params: { dayKey } });
 
@@ -51,17 +92,6 @@ export default function HomeScreen() {
     toggle(id);
   };
 
-  const onChoreLongPress = (id: string, title: string) => {
-    showAlert(
-      'Fjern opgave?',
-      `Vil du fjerne "${title}" fra ${dayLabel(selected).toLowerCase()}?`,
-      [
-        { text: 'Annuller', style: 'cancel' },
-        { text: 'Fjern', style: 'destructive', onPress: () => chores.remove(id) },
-      ],
-    );
-  };
-
   const renderEntry = (entry: DayEntry) => {
     if (entry.kind === 'chore-slot') return <ChoreSlot onPress={addChore} />;
     if (entry.kind === 'chore') {
@@ -72,7 +102,7 @@ export default function HomeScreen() {
           item={entry.item}
           chore={chore}
           onToggle={() => chores.toggle(entry.item.id)}
-          onLongPress={() => onChoreLongPress(entry.item.id, chore.title)}
+          onLongPress={() => openActions('chore', entry.item, chore.title, chore.emoji)}
         />
       );
     }
@@ -85,7 +115,7 @@ export default function HomeScreen() {
         lockedLabel={entry.lockedLabel}
         onToggle={() => onTogglePlay(entry.item.id, entry.lockedLabel)}
         onPostpone={() => onPostpone(entry.item.id)}
-        onLongPress={() => onLongPress(entry.item.id, activity.title)}
+        onLongPress={() => openActions('play', entry.item, activity.title, activity.emoji)}
       />
     );
   };
@@ -102,21 +132,10 @@ export default function HomeScreen() {
 
   const onPostpone = (id: string) => {
     const nextDay = addDays(selected, 1);
-    postpone(id, toDayKey(nextDay));
+    plays.move(id, toDayKey(nextDay));
     showAlert(
       'Udskudt til næste dag',
       `Legen er flyttet til ${dayLabel(nextDay).toLowerCase()}.`,
-    );
-  };
-
-  const onLongPress = (id: string, title: string) => {
-    showAlert(
-      'Fjern leg?',
-      `Vil du fjerne "${title}" fra ${dayLabel(selected).toLowerCase()}?`,
-      [
-        { text: 'Annuller', style: 'cancel' },
-        { text: 'Fjern', style: 'destructive', onPress: () => remove(id) },
-      ],
     );
   };
 
@@ -225,6 +244,14 @@ export default function HomeScreen() {
           style={{ flex: 1 }}
         />
       </View>
+      <ItemActions
+        target={actionFor}
+        onClose={() => setActionFor(null)}
+        onMakeWeekly={() => actionFor && store(actionFor.kind).makeWeekly(actionFor.id)}
+        onStopWeekly={() => actionFor?.ruleId && store(actionFor.kind).stopWeekly(actionFor.ruleId)}
+        onCopyTo={onCopyTo}
+        onRemove={() => actionFor && store(actionFor.kind).remove(actionFor.id)}
+      />
     </View>
   );
 }

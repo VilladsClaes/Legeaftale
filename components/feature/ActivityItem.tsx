@@ -48,7 +48,8 @@ export function ActivityItem({
             style={[styles.title, item.completed && styles.titleDone]}
             numberOfLines={1}
           >
-            {activity.title}
+            {item.ruleId ? '🔁 ' : ''}
+          {activity.title}
           </Text>
           <Text style={styles.desc} numberOfLines={2}>
             {activity.description ||

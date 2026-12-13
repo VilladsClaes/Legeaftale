@@ -54,7 +54,8 @@
       "ages": "5-12",
       "techtree": {
         "goal": "hjem-hus-rydde-legetoej",
-        "goalTitle": "Rydde op efter sig"
+        "goalTitle": "Rydde op efter sig",
+        "subgoal": "Lægger tasken på plads"
       }
     },
     {
@@ -375,7 +376,8 @@
       "ages": "3-12",
       "techtree": {
         "goal": "hjem-mad-sund",
-        "goalTitle": "Sammensætte et sundt måltid"
+        "goalTitle": "Sammensætte et sundt måltid",
+        "subgoal": "Vælger selv en sund snack"
       }
     },
     {
@@ -402,7 +404,8 @@
       "ages": "3-10",
       "techtree": {
         "goal": "hjem-hus-rydde-legetoej",
-        "goalTitle": "Rydde op efter sig"
+        "goalTitle": "Rydde op efter sig",
+        "subgoal": "Lægger puderne tilbage"
       }
     },
     {
