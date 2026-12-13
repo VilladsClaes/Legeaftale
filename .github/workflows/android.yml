@@ -6,6 +6,9 @@ on:
     branches: [main]
     tags: ['v*']
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -45,6 +48,11 @@ jobs:
           echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/upload.jks"
           echo "LEGEAFTALE_UPLOAD_STORE_FILE=$RUNNER_TEMP/upload.jks" >> "$GITHUB_ENV"
 
+      # Every build gets a higher versionCode, so Android installs it as an update over the previous one.
+      - name: Set version from build number
+        run: |
+          node -e "const f='app.json',a=require('./'+f);a.expo.android.versionCode=${{ github.run_number }};a.expo.version='1.0.${{ github.run_number }}';require('fs').writeFileSync(f,JSON.stringify(a,null,2))"
+
       - name: Build APK and AAB
         env:
           LEGEAFTALE_UPLOAD_STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
@@ -61,3 +69,16 @@ jobs:
           path: |
             android/app/build/outputs/apk/release/*.apk
             android/app/build/outputs/bundle/release/*.aab
+
+      # Publish the APK as the newest GitHub release. This link always gives the latest build:
+      # https://github.com/VilladsClaes/Legeaftale/releases/latest/download/legeaftale.apk
+      - name: Publish APK
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/release/app-release.apk legeaftale.apk
+          gh release create "build-${{ github.run_number }}" legeaftale.apk \
+            --target "${{ github.sha }}" --latest \
+            --title "Legeaftale 1.0.${{ github.run_number }}" \
+            --notes "Byg ${{ github.run_number }} fra ${{ github.sha }}. $(git log -1 --format=%s)"
