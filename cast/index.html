@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dagens aftaler</title>
+<!--
+  The kitchen screen for Legeaftale. The app casts this page to a Google Nest Hub or Chromecast (through the
+  DashCast receiver) with the day's plan in the URL fragment, so the page needs no server and keeps no data.
+  Fragment: #<encodeURIComponent(JSON)> with { t: title, e: [{ k: 'p'|'c'|'s', m: emoji, n: name, d: done, l: locked }] }.
+-->
+<style>
+  :root {
+    --bg: #FFF7EC; --surface: #FFFFFF; --text: #2B2D42; --subtle: #6C7086;
+    --primary: #FF7A59; --secondary: #4ECDC4; --success: #2FB67C; --lock: #B8B8C8;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; }
+  body {
+    background: var(--bg); color: var(--text); overflow: hidden;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    display: flex; flex-direction: column; padding: 3.5vh 4vw; gap: 2.5vh;
+  }
+  header { display: flex; align-items: center; gap: 3vw; }
+  h1 { font-size: 6vh; font-weight: 800; flex: 1; }
+  .clock { font-size: 6vh; font-weight: 700; color: var(--subtle); font-variant-numeric: tabular-nums; }
+  .bar { height: 2.2vh; background: #EDE3D6; border-radius: 99px; overflow: hidden; }
+  .bar > div { height: 100%; background: var(--primary); border-radius: 99px; transition: width .4s; }
+  .bar.full > div { background: var(--success); }
+  ol { list-style: none; padding: 0; display: grid; gap: 1.8vh; flex: 1; align-content: start;
+       grid-template-columns: repeat(auto-fill, minmax(42vw, 1fr)); }
+  li { background: var(--surface); border-radius: 2.5vh; padding: 1.8vh 2vw; display: flex; align-items: center;
+       gap: 2vw; box-shadow: 0 .4vh 1.2vh rgba(43,45,66,.08); min-height: 11vh; }
+  .emoji { font-size: 6.5vh; width: 9vh; text-align: center; }
+  .name { font-size: 4.2vh; font-weight: 700; flex: 1; line-height: 1.15; }
+  .tag { font-size: 2.6vh; font-weight: 600; color: var(--subtle); display: block; margin-top: .3vh; }
+  .chore { border-left: 1.2vh solid var(--secondary); }
+  .play { border-left: 1.2vh solid var(--primary); }
+  .state { font-size: 6vh; width: 8vh; text-align: center; }
+  .done .name { text-decoration: line-through; color: var(--subtle); }
+  .locked { opacity: .55; }
+  .slot { border: .4vh dashed var(--lock); background: transparent; box-shadow: none; }
+  .empty { font-size: 5vh; color: var(--subtle); text-align: center; margin-top: 15vh; }
+</style>
+</head>
+<body>
+<header><h1 id="title">Dagens aftaler</h1><div class="clock" id="clock"></div></header>
+<div class="bar" id="bar"><div style="width:0"></div></div>
+<ol id="list"></ol>
+<script>
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; });
+  }
+  function render() {
+    var plan = { t: 'Dagens aftaler', e: [] };
+    try { if (location.hash.length > 1) plan = JSON.parse(decodeURIComponent(location.hash.slice(1))); } catch (e) {}
+    document.getElementById('title').textContent = plan.t || 'Dagens aftaler';
+    var entries = Array.isArray(plan.e) ? plan.e : [];
+    var counted = entries.filter(function (x) { return x.k !== 's'; });
+    var done = counted.filter(function (x) { return x.d; }).length;
+    var bar = document.getElementById('bar');
+    bar.firstElementChild.style.width = counted.length ? (100 * done / counted.length) + '%' : '0';
+    bar.className = 'bar' + (counted.length && done === counted.length ? ' full' : '');
+    var list = document.getElementById('list');
+    if (!entries.length) { list.innerHTML = '<p class="empty">Ingen aftaler i dag endnu 🌞</p>'; return; }
+    list.innerHTML = entries.map(function (x) {
+      if (x.k === 's') {
+        return '<li class="slot"><span class="emoji">➕</span><span class="name">Tilføj en opgave<span class="tag">så låses næste leg op</span></span></li>';
+      }
+      var cls = (x.k === 'c' ? 'chore' : 'play') + (x.d ? ' done' : '') + (x.l && !x.d ? ' locked' : '');
+      var tag = x.k === 'c' ? 'Opgave' : (x.l && !x.d ? 'Låst – lav opgaven først' : 'Belønning');
+      var state = x.d ? '✅' : (x.l ? '🔒' : '⬜');
+      return '<li class="' + cls + '"><span class="emoji">' + esc(x.m || '') + '</span><span class="name">' + esc(x.n || '') +
+        '<span class="tag">' + tag + '</span></span><span class="state">' + state + '</span></li>';
+    }).join('');
+  }
+  function tick() {
+    var d = new Date();
+    document.getElementById('clock').textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  }
+  window.addEventListener('hashchange', render);
+  render(); tick(); setInterval(tick, 10000);
+</script>
+</body>
+</html>

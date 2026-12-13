@@ -12,6 +12,13 @@ Den nyeste APK ligger altid her:
 Åbn linket på Android-telefonen, tryk på den hentede fil og tillad installation fra browseren,
 hvis telefonen spørger. En ny version installeres oven på den gamle; data bevares.
 
+## Vis dagen på en skærm (Nest Hub / Chromecast)
+
+Tryk på cast-knappen øverst i appen og vælg skærmen. Appen starter DashCast-modtageren på skærmen og
+viser `cast/index.html` (udgivet på https://villadsclaes.github.io/Legeaftale/) med dagens lege og
+opgaver. Siden opdateres, når noget krydses af, så længe telefonen er forbundet. Planen ligger kun i
+sidens adresse; der gemmes intet på en server.
+
 ## Udvikling
 
 ```bash

@@ -14,7 +14,9 @@ import { useActivities } from '@/hooks/useActivities';
 import { useChoreSchedule } from '@/hooks/useChoreSchedule';
 import { useChores } from '@/hooks/useChores';
 import { useSchedule } from '@/hooks/useSchedule';
-import { addDays, dayLabel, fromDayKey, toDayKey } from '@/services/dateUtils';
+import { castSupported, CastToScreenButton, useCastUrl } from '@/services/cast';
+import { castUrl } from '@/services/castPlan';
+import { addDays, dayLabel, formatLongDate, fromDayKey, toDayKey } from '@/services/dateUtils';
 import { buildDayPlan, DayEntry, LOCKED_NEEDS_CHORE } from '@/services/dayPlan';
 import { useAlert } from '@/template/ui';
 
@@ -75,6 +77,15 @@ export default function HomeScreen() {
     await store(actionFor.kind).copyTo(actionFor.id, targetKey);
     showAlert('Kopieret', `"${actionFor.title}" er kopieret til ${dayLabel(fromDayKey(targetKey)).toLowerCase()}.`);
   };
+
+  // The kitchen screen always shows today, whichever day the phone is looking at.
+  const todayKey = toDayKey(new Date());
+  useCastUrl(
+    castUrl(formatLongDate(new Date()), buildDayPlan(forDay(todayKey), chores.forDay(todayKey)), {
+      activity: byId,
+      chore: choreById,
+    }),
+  );
 
   const addChore = () =>
     router.push({ pathname: '/pick-chore', params: { dayKey } });
@@ -154,6 +165,11 @@ export default function HomeScreen() {
             <Text style={styles.hiText}>Hej makker! 👋</Text>
             <Text style={styles.heroTitle}>Hvad skal vi lege?</Text>
           </View>
+          {castSupported ? (
+            <View style={styles.castButton}>
+              <CastToScreenButton tintColor={colors.textStrong} />
+            </View>
+          ) : null}
           <Pressable
             onPress={() => router.push('/techtree')}
             accessibilityLabel="Techtree"
@@ -273,6 +289,13 @@ const styles = StyleSheet.create({
     ...typography.display,
     color: colors.textStrong,
     marginTop: 2,
+  },
+  castButton: {
+    width: 48,
+    height: 48,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: spacing.xs,
   },
   treeButton: {
     width: 48,

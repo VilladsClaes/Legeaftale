@@ -51,7 +51,15 @@
         }
       ],
       "./plugins/withReleaseSigning",
-      "./plugins/withPluginRepositories"
+      "./plugins/withPluginRepositories",
+      [
+        "react-native-google-cast",
+        {
+          "receiverAppId": "84912283",
+          "expandedController": false,
+          "androidPlayServicesCastFrameworkVersion": "22.3.1"
+        }
+      ]
     ]
   }
 }
